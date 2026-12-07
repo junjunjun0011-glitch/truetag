@@ -52,7 +52,8 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
 #splash .nm{font-size:56px;font-weight:600;letter-spacing:-1px;margin-top:10px}
 #splash .tg{color:var(--mute);font-size:18px;margin-top:6px}
-#splash .tap{position:absolute;bottom:60px;color:var(--mute);font-size:13px;animation:blink 1.6s infinite}
+#splash .tap{position:absolute;bottom:60px;color:var(--mute);font-size:13px;animation:blink 1.6s infinite;padding:8px 16px;border-radius:18px}
+#splash .tap.coach{color:var(--ink);background:#fff;animation:coach 1.3s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
 </style>
 <section class="scr on" id="splash" data-go="onb1">
@@ -481,6 +482,7 @@ let al=true;$('#alarm').onclick=()=>{al=!al;$('#alarmTxt').textContent=al?'공�
 
 /* 튜토리얼 안내: 처음 한 번만, 새로고침하면 다시 */
 const STEPS=[
+  ['#splash .tap','어디든 눌러서 시작해보세요'],
   ['#startBtn','기준을 고르고 눌러보세요'],['#shareBtn','공유하기를 눌러보세요'],['#pickTT i','트루태그를 골라요'],
   ['#shNext','눌러서 결과를 확인해요'],['#jList [data-jd="0"]','인증 정보를 확인해보세요',1],['#jNext','이제 시작해볼까요?'],
   ['#home .tile[data-go="scan"]','옷 택을 스캔해보세요'],['#cam','화면을 탭하면 스캔돼요'],
