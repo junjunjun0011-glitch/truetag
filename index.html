@@ -201,9 +201,9 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
 .cam .done{position:absolute;inset:0;background:#22c55ecc;display:none;place-items:center;color:#111;font-size:20px;font-weight:700}
 .cam.ok .done{display:grid}
 .ch{text-align:center;color:var(--mute);font-size:13px;margin:10px 0 14px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 44px;gap:10px}
 .seg button{height:44px;border-radius:16px;background:#fff;font-size:15px;font-weight:600;text-align:left;padding-left:18px}
-.seg .dk{background:#111;color:#fff}
+.seg .dk{background:#111;color:#fff;padding:0;display:grid;place-items:center}
 .rc{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:8px;width:100%;text-align:left}
 .rc b{font-weight:600;font-size:15px}.rc small{display:block;color:var(--mute);font-size:12px}
 .rc span{font-size:18px}.rc .g{color:var(--g)}
@@ -221,7 +221,7 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
     <div class="done">✓ 인식 완료</div>
   </div>
   <div class="ch" id="camHint">택을 프레임 안에 맞춰주세요 · 화면을 탭하면 스캔</div>
-  <div class="seg"><button id="tagBtn">택 스캔</button><button class="dk" data-go="share">링크 붙여넣기</button></div>
+  <div class="seg"><button id="tagBtn">택 스캔</button><button class="dk" data-go="share" aria-label="링크 붙여넣기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button></div>
   <div class="sec" style="margin:16px 0 8px">최근 스캔</div>
   <button class="rc" data-go="score"><div><b>린넨 셔츠</b><small>면 60% · 린넨 40%</small></div><span class="g">82점</span></button>
   <button class="rc" data-go="review"><div><b>데일리 원피스</b><small>텐셀 100%</small></div><span class="g">91점</span></button>
