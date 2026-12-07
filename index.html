@@ -72,7 +72,7 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
 .opt.on .ck::after{content:"";width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
 #onb1 hr{border:0;border-top:1px solid var(--line);margin:18px 0 20px}
 .gt{font-size:16px;font-weight:600;margin:4px 0 2px}.gt small{color:var(--mute);font-size:13px;font-weight:400;margin-left:6px}
-.pk{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.pk{display:flex;flex-wrap:wrap;gap:8px;margin:2px -6px 12px;padding:6px;border-radius:16px}
 .pk button{height:40px;padding:0 16px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:15px}
 .pk button.on{background:var(--g);border-color:var(--g);font-weight:600}
 #cSheet h2{font-size:22px;margin:0 0 4px;font-weight:600}
@@ -389,7 +389,7 @@ function hint(t){const h=$('#hint');h.textContent=t;h.classList.add('show');clea
 document.querySelectorAll('.nav').forEach(n=>{n.innerHTML=NAV.map(([id,l])=>`<button data-tab="${id}" class="${n.dataset.cur===id?'cur':''}">${l}</button>`).join('')});
 
 /* 온보딩 1 */
-const groupHTML=g=>`<div class="pk">${g.o.map((o,i)=>`<button class="${o[1]?'on':''}" data-g="${g.k}" data-i="${i}">${o[0]}</button>`).join('')}</div>`;
+const groupHTML=g=>`<div class="pk" data-k="${g.k}">${g.o.map((o,i)=>`<button class="${o[1]?'on':''}" data-g="${g.k}" data-i="${i}">${o[0]}</button>`).join('')}</div>`;
 let csKey='skin';
 function renderOpts(){
   $('#opts').innerHTML=GROUPS.map(g=>`<div class="gt">${g.t}<small>${g.d}</small></div>${groupHTML(g)}`).join('');
@@ -483,7 +483,8 @@ let al=true;$('#alarm').onclick=()=>{al=!al;$('#alarmTxt').textContent=al?'공�
 /* 튜토리얼 안내: 처음 한 번만, 새로고침하면 다시 */
 const STEPS=[
   ['#splash .tap','어디든 눌러서 시작해보세요'],
-  ['#startBtn','기준을 고르고 눌러보세요'],['#shareBtn','공유하기를 눌러보세요'],['#pickTT i','트루태그를 골라요'],
+  ['#opts [data-k="skin"]','피부 민감도를 골라보세요'],['#opts [data-k="body"]','체질을 골라보세요'],['#opts [data-k="care"]','관리 방식을 골라보세요'],
+  ['#startBtn','다 골랐으면 시작해요'],['#shareBtn','공유하기를 눌러보세요'],['#pickTT i','트루태그를 골라요'],
   ['#shNext','눌러서 결과를 확인해요'],['#jList [data-jd="0"]','인증 정보를 확인해보세요',1],['#jNext','이제 시작해볼까요?'],
   ['#home .tile[data-go="scan"]','옷 택을 스캔해보세요'],['#cam','화면을 탭하면 스캔돼요'],
   ['#sBadge:not(.no)','공정 검증 내역을 볼 수 있어요'],['#score .lnk','입어봤다면 후기도 남겨요']];
