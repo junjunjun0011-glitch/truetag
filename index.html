@@ -155,11 +155,9 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
 <!-- 홈 -->
 <style>
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
-.tile{height:150px;border-radius:18px;padding:20px 16px;text-align:left;position:relative;border:1px solid var(--line);background:#fff}
-.tile.dk{background:#111;color:#fff;border-color:#111}
+.tile{height:150px;border-radius:18px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;border:1px solid var(--line);background:#fff;transition:background .15s,color .15s}
+.tile:active,.tile.dk{background:#111;color:#fff;border-color:#111}
 .tile b{font-size:19px;font-weight:600;display:block}.tile small{color:var(--mute);font-size:12.5px}
-.tile i{position:absolute;right:20px;top:28px;width:28px;height:28px;border-radius:50%;background:#000}
-.tile.dk i{background:var(--g)}
 .crit{display:flex;align-items:center;justify-content:space-between;padding:20px;margin-top:14px}
 .crit b{font-size:17px;font-weight:600}.crit small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 .crit button{background:var(--g);height:40px;width:64px;border-radius:12px;font-size:14px}
@@ -172,8 +170,8 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
   <div class="sub" style="margin:0">안녕하세요</div>
   <h1 style="font-size:26px">오늘은 어떤 옷을 확인할까요?</h1>
   <div class="tiles">
-    <button class="tile" data-go="scan"><b>택 스캔</b><small>옷 라벨을 찍어요</small><i></i></button>
-    <button class="tile" data-go="share"><b>링크 공유</b><small>쇼핑 링크를 보내요</small><i></i></button>
+    <button class="tile" data-go="scan"><b>택 스캔</b><small>옷 라벨을 찍어요</small></button>
+    <button class="tile" data-go="share"><b>링크 공유</b><small>쇼핑 링크를 보내요</small></button>
   </div>
   <div class="card crit"><div><b>내 맞춤 기준</b><small id="critTxt">아토피 · 땀이 많은 체질</small></div><button data-go="onb1">수정</button></div>
   <div class="sec">최근 확인한 옷</div>
@@ -477,7 +475,8 @@ let al=true;$('#alarm').onclick=()=>{al=!al;$('#alarmTxt').textContent=al?'공�
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){hist.length=0;go(t.dataset.tab,false);return}
   if(e.target.closest('[data-back]')){back();return}
-  const g=e.target.closest('[data-go]');if(g&&!e.target.closest('#sheet')){if(g.dataset.go==='score')curItem=g.dataset.item||'linen';go(g.dataset.go)}
+  const g=e.target.closest('[data-go]');if(g&&g.classList.contains('tile')){g.classList.add('dk');setTimeout(()=>{g.classList.remove('dk');go(g.dataset.go)},200);return}
+  if(g&&!e.target.closest('#sheet')){if(g.dataset.go==='score')curItem=g.dataset.item||'linen';go(g.dataset.go)}
 });
 }
 </script>
