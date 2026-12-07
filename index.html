@@ -26,7 +26,7 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
 .sub{color:var(--mute);font-size:14px;margin:4px 0 0}
 .step{color:var(--mute);font-size:14px;margin-bottom:14px}
 .btn{display:block;width:100%;height:52px;border-radius:26px;font-size:17px;font-weight:600}
-.btn.k{background:var(--ink);color:#fff}.btn.gr{background:var(--g);color:#111}
+.btn.k{background:var(--ink);color:#fff}.btn:disabled{background:#c4c4c4;color:#fff;cursor:default}.btn.gr{background:var(--g);color:#111}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px}
 .spacer{flex:1;min-height:20px}
 .back{width:44px;height:44px;margin:-10px 0 4px -12px;font-size:28px;line-height:44px;text-align:center}
@@ -394,6 +394,7 @@ let csKey='skin';
 function renderOpts(){
   $('#opts').innerHTML=GROUPS.map(g=>`<div class="gt">${g.t}<small>${g.d}</small></div>${groupHTML(g)}`).join('');
   $('#csBody').innerHTML=groupHTML(GROUPS.find(g=>g.k===csKey));
+  $('#startBtn').disabled=!GROUPS.some(g=>g.o.some(o=>o[1]));
 }
 renderOpts();
 document.querySelectorAll('.picker').forEach(p=>p.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;
