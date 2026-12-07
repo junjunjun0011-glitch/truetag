@@ -379,7 +379,7 @@ function go(id,push=true){
   const el=$('#'+id);el.classList.add('on');el.scrollTop=0;cur=id;
   if(id==='score')animScore();
   if(id==='scan')resetCam();
-  setTimeout(coach,320);
+  setTimeout(coach,380);
 }
 function back(){go(hist.pop()||'home',false)}
 function hint(t){const h=$('#hint');h.textContent=t;h.classList.add('show');clearTimeout(hint.t);hint.t=setTimeout(()=>h.classList.remove('show'),1600)}
@@ -504,7 +504,7 @@ function coach(){
     return;
   }
 }
-document.addEventListener('click',e=>{if(coachEl&&(coachEl.closest('button')||coachEl).contains(e.target))done.add(+coachEl.dataset.step);setTimeout(coach,30);setTimeout(coach,350)},true);
+document.addEventListener('click',e=>{if(coachEl&&(coachEl.closest('button')||coachEl).contains(e.target))done.add(+coachEl.dataset.step);$('#tip').style.display='none';setTimeout(coach,380)},true);
 $('#app').addEventListener('scroll',()=>coach(),true);addEventListener('resize',coach);
 setTimeout(coach,300);
 
