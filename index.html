@@ -221,14 +221,14 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
   <hr>
   <div class="cam" id="cam">
     <div class="c c1"></div><div class="c c2"></div><div class="c c3"></div><div class="c c4"></div>
-    <div class="lbl"><b>COTTON / TENCEL</b><br>혼용률 면 80% · 텐셀 20%<br>세탁 찬물 · 세탁망</div>
+    <div class="lbl"><b>LINEN / COTTON</b><br>혼용률 린넨 60% · 면 40%<br>세탁 찬물 · 세탁망</div>
     <div class="sline"></div>
     <div class="done">✓ 인식 완료</div>
   </div>
   <div class="ch" id="camHint">택을 프레임 안에 맞춰주세요 · 화면을 탭하면 스캔</div>
   <div class="seg"><button id="tagBtn">택 스캔</button><button class="dk" data-go="share" aria-label="링크 붙여넣기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button></div>
   <div class="sec" style="margin:16px 0 8px">최근 스캔</div>
-  <button class="rc" data-go="score"><div><b>린넨 셔츠</b><small>면 80% · 텐셀 20%</small></div><span class="g">88점</span></button>
+  <button class="rc" data-go="score"><div><b>린넨 셔츠</b><small>린넨 60% · 면 40%</small></div><span class="g">88점</span></button>
   <button class="rc" data-go="review"><div><b>데일리 원피스</b><small>텐셀 100%</small></div><span class="g">91점</span></button>
   <button class="rc" data-go="score"><div><b>기본 맨투맨</b><small>폴리에스터 65% · 면 35%</small></div><span>52점</span></button>
   <div class="tip">택이 안 읽히면 링크 붙여넣기를 이용하세요</div>
@@ -265,7 +265,7 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
   <div class="cap" id="sCap">기본 소재 63점 + 공정 투명성 가산 +25점</div>
   <div class="sec" style="margin-top:20px">혼용률</div>
   <div class="bar" id="sMixBar"><div style="width:80%;background:#111"></div><div style="width:20%;background:var(--g)"></div></div>
-  <div class="mix" id="sMix"><span>면 80%</span><span>텐셀 20%</span></div>
+  <div class="mix" id="sMix"><span>린넨 60%</span><span>면 40%</span></div>
   <div class="sec" style="margin-top:18px">피부·환경 인사이트</div>
   <div class="ins" id="sIns"><div><small>피부 자극</small><b>낮음</b></div><div><small>미세플라스틱</small><b>낮음</b></div><div><small>세탁</small><b>쉬움</b></div></div>
   <div class="cap">공개 정보 기준 평가입니다</div>
@@ -444,7 +444,7 @@ $('#jBack').onclick=back;
 
 /* 점수 애니메이션 */
 const ITEMS={
-  linen:{n:'린넨 셔츠',sc:88,base:63,add:25,badge:'공식 공정 검증됨 ›',ok:1,mix:[['면',80],['텐셀',20]],ins:[['피부 자극','낮음',''],['미세플라스틱','낮음',''],['세탁','쉬움','']]},
+  linen:{n:'린넨 셔츠',sc:88,base:63,add:25,badge:'공식 공정 검증됨 ›',ok:1,mix:[['린넨',60],['면',40]],ins:[['피부 자극','낮음',''],['미세플라스틱','낮음',''],['세탁','쉬움','']]},
   knit:{n:'니트 가디건',sc:64,base:54,add:10,badge:'일부 공정만 공개',ok:0,mix:[['아크릴',60],['울',40]],ins:[['피부 자극','보통','mid'],['미세플라스틱','높음','bad'],['세탁','손세탁','mid']]},
   denim:{n:'데님 팬츠',sc:52,base:52,add:0,badge:'공정 정보 없음',ok:0,mix:[['면',98],['스판덱스',2]],ins:[['피부 자극','낮음',''],['미세플라스틱','보통','mid'],['세탁','보통','mid']]}};
 let curItem='linen';
@@ -466,7 +466,7 @@ function animScore(){
 /* 스캔 */
 function resetCam(){$('#cam').className='cam';$('#camHint').textContent='택을 프레임 안에 맞춰주세요 · 화면을 탭하면 스캔'}
 function runScan(){const c=$('#cam');if(c.classList.contains('run'))return;c.classList.add('run');$('#camHint').textContent='택을 읽는 중…';
-  setTimeout(()=>{c.classList.add('ok');$('#camHint').textContent='COTTON / TENCEL 인식 완료'},2200);
+  setTimeout(()=>{c.classList.add('ok');$('#camHint').textContent='LINEN / COTTON 인식 완료'},2200);
   setTimeout(()=>{curItem='linen';go('score')},2900)}
 $('#cam').onclick=runScan;$('#tagBtn').onclick=runScan;
 
