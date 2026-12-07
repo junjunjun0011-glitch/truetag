@@ -228,7 +228,7 @@ h1{font-size:30px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.5px}
   <div class="ch" id="camHint">택을 프레임 안에 맞춰주세요 · 화면을 탭하면 스캔</div>
   <div class="seg"><button id="tagBtn">택 스캔</button><button class="dk" data-go="share" aria-label="링크 붙여넣기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button></div>
   <div class="sec" style="margin:16px 0 8px">최근 스캔</div>
-  <button class="rc" data-go="score"><div><b>린넨 셔츠</b><small>면 60% · 린넨 40%</small></div><span class="g">82점</span></button>
+  <button class="rc" data-go="score"><div><b>린넨 셔츠</b><small>면 80% · 텐셀 20%</small></div><span class="g">88점</span></button>
   <button class="rc" data-go="review"><div><b>데일리 원피스</b><small>텐셀 100%</small></div><span class="g">91점</span></button>
   <button class="rc" data-go="score"><div><b>기본 맨투맨</b><small>폴리에스터 65% · 면 35%</small></div><span>52점</span></button>
   <div class="tip">택이 안 읽히면 링크 붙여넣기를 이용하세요</div>
@@ -421,7 +421,7 @@ $('#sheet').addEventListener('click',e=>{
   if(e.target.closest('[data-x]')){hint('트루태그를 골라보세요');return}
   if(e.target.closest('#pickTT')){
     $('#sheet').classList.remove('on');
-    $('#shRes').innerHTML='<b>현재 옷: 린넨 셔츠 52점</b><p>낮은 점수 원인: 폴리에스터 혼용 · 공정 정보 없음</p>';
+    $('#shRes').innerHTML='<b>현재 옷: 린넨 셔츠 88점</b><p>높은 점수 이유: 천연 소재 위주 · 공정 정보 공개</p>';
     $('#shNext').style.display='block';
   }
 });
